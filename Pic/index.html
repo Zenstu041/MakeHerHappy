@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #f4b8c1;
+    --pink-dark: #e8899a;
+    --cream: #fff8f9;
+    --text: #3d2c2c;
+    --text-light: #8a6a6a;
+    --white: #ffffff;
+    --shadow: rgba(232, 137, 154, 0.35);
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--pink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255,182,193,0.4) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-bg {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.15;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .page {
+    display: none;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+  }
+
+  .page.active {
+    display: block;
+    animation: pageIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: scale(0.8) translateY(30px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .card {
+    background: var(--cream);
+    border-radius: 32px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow:
+      0 20px 60px var(--shadow),
+      0 0 0 3px rgba(255,255,255,0.6) inset;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 60% 30%, rgba(255,255,255,0.5) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .sticker {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    box-shadow: 0 8px 30px rgba(244, 184, 193, 0.5);
+    position: relative;
+    animation: wobble 3s ease-in-out infinite;
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(2deg) scale(1.04); }
+  }
+
+  .main-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 26px;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .sub-text {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 32px;
+    font-weight: 600;
+  }
+
+  .buttons-area {
+    position: relative;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .btn {
+    padding: 12px 32px;
+    border-radius: 50px;
+    border: 2.5px solid var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn:active { transform: scale(0.95) !important; }
+
+  .btn-yes {
+    background: var(--pink-dark);
+    color: white;
+    border-color: var(--pink-dark);
+    box-shadow: 0 6px 20px rgba(232,137,154,0.5);
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 28px rgba(232,137,154,0.6);
+  }
+
+  .btn-no {
+    background: white;
+    color: var(--text);
+    transition: left 0.1s ease, top 0.1s ease;
+  }
+
+  .btn-no.floating {
+    position: absolute;
+    z-index: 3;
+  }
+
+  .btn-no:not(.floating):hover {
+    transform: scale(1.05);
+  }
+
+  .hearts-burst {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+
+  .burst-heart {
+    position: absolute;
+    font-size: 28px;
+    animation: burst 1.2s ease-out forwards;
+  }
+
+  @keyframes burst {
+    0% { transform: translate(0,0) scale(0); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="bgHearts"></div>
+<div class="hearts-burst" id="heartsBurst"></div>
+
+<!-- Page 0: Initial -->
+<div class="page active" id="page0">
+  <div class="card">
+    <div class="sticker">🐾</div>
+    <div class="main-text">Do you love me? 🥰</div>
+    <div class="sub-text">I am all yours 💌</div>
+    <div class="buttons-area">
+      <button class="btn btn-yes" onclick="goYes()">Yes 💗</button>
+      <button class="btn btn-no" id="no0" onmouseenter="escapeNo('no0')" ontouchstart="escapeNo('no0')">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- Page 1: After 3 No attempts -->
+<div class="page" id="page1">
+  <div class="card">
+    <div class="sticker">🐱</div>
+    <div class="main-text">beautiful pls<br>Man jao na! 🫠</div>
+    <div class="sub-text">Kitna code likh waogi yrr ✗</div>
+    <div class="buttons-area" id="ba1" style="position:relative;">
+      <button class="btn btn-yes" onclick="goYes()" style="position:relative;z-index:2;">Yes 💗</button>
+      <button class="btn btn-no floating" id="no1" onmouseenter="escapeNo('no1')" ontouchstart="escapeNo('no1')" style="left:55%;top:20px;">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- Page 2: After 6 No attempts -->
+<div class="page" id="page2">
+  <div class="card">
+    <div class="sticker">🥺</div>
+    <div class="main-text">Please think again! 🥺</div>
+    <div class="sub-text">Itni jaldi na matt bolo 🙏</div>
+    <div class="buttons-area" id="ba2" style="position:relative;">
+      <button class="btn btn-yes" onclick="goYes()" style="position:relative;z-index:2;">Yes 💗</button>
+      <button class="btn btn-no floating" id="no2" onmouseenter="escapeNo('no2')" ontouchstart="escapeNo('no2')" style="left:55%;top:20px;">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- Page 3: After 9 No attempts -->
+<div class="page" id="page3">
+  <div class="card">
+    <div class="sticker">😭</div>
+    <div class="main-text">Ek aur baar Soch lo! 😝</div>
+    <div class="sub-text">kyu aisa kar rahi ho Pls Maan jao 💛</div>
+    <div class="buttons-area" id="ba3" style="position:relative;">
+      <button class="btn btn-yes" onclick="goYes()" style="position:relative;z-index:2;">Yes 💗</button>
+      <button class="btn btn-no floating" id="no3" onmouseenter="escapeNo('no3')" ontouchstart="escapeNo('no3')" style="left:55%;top:20px;">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- Yes Page -->
+<div class="page" id="pageYes">
+  <div class="card">
+    <div class="sticker" style="animation: none; animation: heartbeat 0.8s ease-in-out infinite;">💕</div>
+    <div class="main-text">I knew it! 😘<br>You Love me a lot!</div>
+    <div class="sub-text" style="font-size:16px;margin-top:8px;">Mujhe pata tha tum maan jaogi 🥰</div>
+    <div style="margin-top:24px;font-size:36px;letter-spacing:8px;">🐱🤍🐱</div>
+  </div>
+</div>
+
+<style>
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+</style>
+
+<script>
+  let noCount = 0;
+
+  // Floating background hearts
+  const bgHearts = document.getElementById('bgHearts');
+  const heartEmojis = ['💕','💗','💓','💞','🌸','✨','💖'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-bg';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (6 + Math.random() * 10) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    h.style.fontSize = (16 + Math.random() * 20) + 'px';
+    bgHearts.appendChild(h);
+  }
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function escapeNo(btnId) {
+    noCount++;
+
+    const btn = document.getElementById(btnId);
+    const card = btn.closest('.card');
+    const area = btn.parentElement;
+
+    if (!btn.classList.contains('floating')) {
+      btn.classList.add('floating');
+      btn.style.position = 'absolute';
+    }
+
+    const areaRect = area.getBoundingClientRect();
+    const btnW = btn.offsetWidth;
+    const btnH = btn.offsetHeight;
+    const maxX = areaRect.width - btnW;
+    const maxY = areaRect.height - btnH;
+
+    const newX = Math.max(0, Math.min(maxX, Math.random() * (areaRect.width + 100) - 50));
+    const newY = Math.max(0, Math.min(maxY, Math.random() * areaRect.height));
+
+    btn.style.left = newX + 'px';
+    btn.style.top = newY + 'px';
+
+    if (noCount === 3) showPage('page1');
+    else if (noCount === 6) showPage('page2');
+    else if (noCount === 9) showPage('page3');
+  }
+
+  function goYes() {
+    showPage('pageYes');
+    triggerHeartsBurst();
+  }
+
+  function triggerHeartsBurst() {
+    const burst = document.getElementById('heartsBurst');
+    burst.innerHTML = '';
+    burst.style.display = 'block';
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const hs = ['💕','💗','💖','💓','💞','✨','🌸','😘','💘'];
+    for (let i = 0; i < 24; i++) {
+      const el = document.createElement('div');
+      el.className = 'burst-heart';
+      el.textContent = hs[Math.floor(Math.random() * hs.length)];
+      const angle = (i / 24) * 360;
+      const dist = 80 + Math.random() * 180;
+      const dx = Math.cos(angle * Math.PI / 180) * dist;
+      const dy = Math.sin(angle * Math.PI / 180) * dist;
+      el.style.left = centerX + 'px';
+      el.style.top = centerY + 'px';
+      el.style.setProperty('--dx', dx + 'px');
+      el.style.setProperty('--dy', dy + 'px');
+      el.style.animationDelay = (Math.random() * 0.3) + 's';
+      burst.appendChild(el);
+    }
+    setTimeout(() => { burst.style.display = 'none'; }, 1800);
+  }
+</script>
+</body>
+</html>
